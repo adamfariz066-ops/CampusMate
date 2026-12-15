@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "96688984114",
+    "project_id": "myfirstfire-efbbc",
+    "storage_bucket": "myfirstfire-efbbc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:96688984114:android:ea7267011e472e8675ec2b",
+        "android_client_info": {
+          "package_name": "com.example.ict602cloudstarter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA6VY7F8thxCTJU-ZrUzxUM8SixrrXdngs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
