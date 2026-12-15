@@ -14,11 +14,27 @@
       },
       "oauth_client": [
         {
-          "client_id": "1003703056800-6pd057o7t8qgg9l5khfif2u1s40udknt.apps.googleusercontent.com",
+          "client_id": "1003703056800-239iufbnundsf1qlrblfk2vvbj8mmc5o.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.campusmate",
-            "certificate_hash": "a789e505c817a122ea906ea6eaa3d48b3a30ab18"
+            "certificate_hash": "54dfb1910ca9a7b346aabc05a52cec3d57b95984"
+          }
+        },
+        {
+          "client_id": "1003703056800-jes8iu054cq7s6vatf7hjrh6j18bb1i7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.campusmate",
+            "certificate_hash": "f179a742c33d5ca685178a0f53ae612b1a53e0c7"
+          }
+        },
+        {
+          "client_id": "1003703056800-q004ujj3p65gosgeme41r6pvdhfl4ov1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.campusmate",
+            "certificate_hash": "f716c72a215d0c2b083b918eb29430463d4af88c"
           }
         },
         {
