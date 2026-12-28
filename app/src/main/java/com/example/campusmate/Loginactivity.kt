@@ -1,24 +1,31 @@
 package com.example.campusmate
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.annotation.StringRes
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.lifecycle.lifecycleScope
 import com.example.campusmate.databinding.ActivityLoginBinding
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
+import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.FirebaseException
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
-class LoginActivity : AppCompatActivity() {
+class LoginActivity : BaseActivity() {
+
+    override val requiresSignIn = false
 
     private lateinit var b: ActivityLoginBinding
     private val auth by lazy { FirebaseAuth.getInstance() }
@@ -26,71 +33,104 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (auth.currentUser != null) {
+            openAsRoot(DashboardActivity::class.java)
+            return
+        }
         b = ActivityLoginBinding.inflate(layoutInflater)
-        setContentView(b.root)
+        setScreen(b.root)
 
         b.btnLogin.setOnClickListener { signIn() }
         b.btnGoogle.setOnClickListener { signInWithGoogle() }
+        b.btnRegister.setOnClickListener { startActivity(Intent(this, RegisterActivity::class.java)) }
+        b.btnForgot.setOnClickListener { sendPasswordReset() }
     }
 
+    private fun isEmailValid(): Boolean =
+        b.tilEmail.check(Patterns.EMAIL_ADDRESS.matcher(email()).matches(), R.string.error_email)
+
+    private fun email() = b.etEmail.text.toString().trim()
+
     private fun signIn() {
-        val email = b.etEmail.text.toString().trim()
         val pass = b.etPassword.text.toString()
+        val emailOk = isEmailValid()
+        val passwordOk = b.tilPassword.check(pass.isNotEmpty(), R.string.error_password_empty)
+        if (!emailOk || !passwordOk) return
 
-        b.tilEmail.error = null
-        b.tilPassword.error = null
-
-        var ok = true
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            b.tilEmail.error = "Enter a valid email"
-            ok = false
+        setBusy(true)
+        lifecycleScope.launch {
+            try {
+                auth.signInWithEmailAndPassword(email(), pass).await()
+                openAsRoot(DashboardActivity::class.java)
+            } catch (e: FirebaseException) {
+                Log.e(TAG, "Email sign-in failed", e)
+                showMessage(authErrorMessage(e))
+            }
+            setBusy(false)
         }
-        if (pass.length < 6) {
-            b.tilPassword.error = "Password must be at least 6 characters"
-            ok = false
-        }
-        if (!ok) return
+    }
 
-        Toast.makeText(this, "Signed in as $email", Toast.LENGTH_SHORT).show()
+    private fun sendPasswordReset() {
+        if (!isEmailValid()) return
+        setBusy(true)
+        lifecycleScope.launch {
+            // Same message whether or not the account exists, so the screen does not reveal who is registered.
+            val sent = getString(R.string.reset_sent, email())
+            val message = try {
+                auth.sendPasswordResetEmail(email()).await()
+                sent
+            } catch (e: FirebaseAuthInvalidUserException) {
+                sent
+            } catch (e: FirebaseException) {
+                Log.e(TAG, "Password reset failed", e)
+                getString(authErrorMessage(e))
+            }
+            Snackbar.make(b.root, message, Snackbar.LENGTH_LONG).show()
+            setBusy(false)
+        }
     }
 
     private fun signInWithGoogle() {
-        val option = GetSignInWithGoogleOption.Builder(
-            getString(R.string.default_web_client_id)
-        ).build()
+        val option = GetSignInWithGoogleOption.Builder(getString(R.string.default_web_client_id)).build()
         val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
 
+        setBusy(true)
         lifecycleScope.launch {
             try {
-                val credential =
-                    credentialManager.getCredential(this@LoginActivity, request).credential
+                val credential = credentialManager.getCredential(this@LoginActivity, request).credential
                 if (credential is CustomCredential &&
                     credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
                 ) {
                     val idToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
-                    firebaseAuthWithGoogle(idToken)
+                    auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null)).await()
+                    openAsRoot(DashboardActivity::class.java)
                 } else {
-                    Toast.makeText(this@LoginActivity, "Unexpected credential type", Toast.LENGTH_SHORT).show()
+                    showMessage(R.string.error_google)
                 }
+            } catch (e: GetCredentialCancellationException) {
+                // The user closed the Google window, so there is nothing to report.
             } catch (e: GetCredentialException) {
-                Log.e("LoginActivity", "Google sign-in failed", e)
-                Toast.makeText(this@LoginActivity, "Google sign-in failed: ${e.message}", Toast.LENGTH_LONG).show()
+                Log.e(TAG, "Google sign-in failed", e)
+                showMessage(R.string.error_google)
             } catch (e: GoogleIdTokenParsingException) {
-                Log.e("LoginActivity", "Bad Google ID token", e)
+                Log.e(TAG, "Bad Google ID token", e)
+                showMessage(R.string.error_google)
+            } catch (e: FirebaseException) {
+                Log.e(TAG, "Firebase sign-in failed", e)
+                showMessage(authErrorMessage(e))
             }
+            setBusy(false)
         }
     }
 
-    private fun firebaseAuthWithGoogle(idToken: String) {
-        val firebaseCredential = GoogleAuthProvider.getCredential(idToken, null)
-        auth.signInWithCredential(firebaseCredential).addOnCompleteListener(this) { task ->
-            if (task.isSuccessful) {
-                Toast.makeText(this, "Welcome ${auth.currentUser?.displayName}", Toast.LENGTH_SHORT).show()
-                // TODO: open your home screen here, then finish()
-            } else {
-                Log.e("LoginActivity", "Firebase sign-in failed", task.exception)
-                Toast.makeText(this, "Firebase sign-in failed", Toast.LENGTH_SHORT).show()
-            }
-        }
+    private fun showMessage(@StringRes message: Int) = Snackbar.make(b.root, message, Snackbar.LENGTH_LONG).show()
+
+    private fun setBusy(busy: Boolean) {
+        b.progress.showProgress(busy)
+        listOf(b.btnLogin, b.btnGoogle, b.btnRegister, b.btnForgot).forEach { it.isEnabled = !busy }
+    }
+
+    private companion object {
+        const val TAG = "LoginActivity"
     }
 }

@@ -1,0 +1,2 @@
+# XAMPP copies the whole folder into htdocs: keep everything private except public/.
+Require all denied

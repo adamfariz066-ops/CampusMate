@@ -1,3 +1,113 @@
 <resources>
     <string name="app_name">CampusMate</string>
+    <string name="tagline">Campus location and facility finder</string>
+
+    <string name="category_study">Study spaces</string>
+    <string name="category_facility">Campus facilities</string>
+    <string name="category_issue">Campus issues</string>
+    <string name="status_new">New</string>
+    <string name="status_verified">Verified</string>
+    <string name="status_resolved">Resolved</string>
+
+    <!-- Sign in and register -->
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="full_name">Name</string>
+    <string name="sign_in">Sign in</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="create_account">Create account</string>
+    <string name="error_email">Enter a valid email</string>
+    <string name="error_password_empty">Enter your password</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_password_match">The passwords do not match</string>
+    <string name="error_name">Enter your name</string>
+    <string name="error_wrong_login">Wrong email or password</string>
+    <string name="error_email_used">This email already has an account. Sign in instead.</string>
+    <string name="error_too_many">Too many attempts. Wait a few minutes and try again.</string>
+    <string name="error_connection">Check your connection and try again.</string>
+    <string name="error_sign_in">Could not sign in. Please try again.</string>
+    <string name="error_google">Google sign-in did not work. Please try again.</string>
+    <string name="reset_sent">If %1$s has an account, a reset link is on its way.</string>
+
+    <!-- Dashboard -->
+    <string name="welcome">Hi, %1$s</string>
+    <string name="dashboard_prompt">What are you looking for?</string>
+    <string name="view_full_map">View everything on the map</string>
+    <string name="add_record">Add a record</string>
+    <string name="my_records">My records</string>
+    <string name="review_reports">Review reports</string>
+    <plurals name="record_count">
+        <item quantity="one">%d record</item>
+        <item quantity="other">%d records</item>
+    </plurals>
+
+    <!-- Map and lists -->
+    <string name="map">Campus map</string>
+    <string name="all">All</string>
+    <string name="any_status">Any status</string>
+    <string name="refresh">Refresh</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+    <string name="load_failed">Could not load</string>
+    <string name="delete_failed">Could not delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="nothing_found">No records match these filters.</string>
+    <string name="my_records_empty">Records you add will appear here.</string>
+    <string name="reports">Reports</string>
+    <string name="category_and_status">%1$s · %2$s</string>
+    <string name="place_and_date">%1$s · %2$s</string>
+
+    <!-- Record details -->
+    <string name="record_details">Record details</string>
+    <string name="coordinates">GPS: %1$.6f, %2$.6f</string>
+    <string name="by_author">By %1$s · %2$s</string>
+    <string name="status">Status</string>
+    <string name="save_changes">Save changes</string>
+    <string name="status_saved">Status saved</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="delete_question">Delete this record?</string>
+    <string name="delete_warning">It will be removed for everyone. This cannot be undone.</string>
+    <string name="save_failed">Failed to save</string>
+
+    <!-- Add and edit -->
+    <string name="edit_record">Edit record</string>
+    <string name="category">Category</string>
+    <string name="title">Title</string>
+    <string name="description">Description</string>
+    <string name="location">Location</string>
+    <string name="location_label">Location label</string>
+    <string name="location_label_help">For example: Near library entrance</string>
+    <string name="use_current_location">Use my current location</string>
+    <string name="location_help">Tap the button at the place you are recording, or tap the map to place the pin yourself.</string>
+    <string name="finding_location">Finding your location…</string>
+    <string name="location_denied">Location permission is off. Allow it and try again, or tap the map to place the pin.</string>
+    <string name="location_unavailable">Could not get your location. Turn on GPS and try again, or tap the map to place the pin.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="submit">Submit</string>
+    <string name="error_required">This field is required</string>
+    <string name="error_category">Choose a category</string>
+    <string name="error_location">Add a location first</string>
+    <string name="record_added">Record added</string>
+    <string name="record_updated">Record updated</string>
+
+    <!-- Profile and About -->
+    <string name="profile">Profile</string>
+    <string name="role">Account type: %1$s</string>
+    <string name="role_student">Student</string>
+    <string name="role_admin">Administrator</string>
+    <string name="save_name">Save name</string>
+    <string name="name_saved">Name saved</string>
+    <string name="sign_out">Sign out</string>
+    <string name="about">About CampusMate</string>
+    <string name="version">Version %1$s</string>
+    <string name="about_purpose">CampusMate helps university students find study spaces and campus facilities, and report problems around campus, on one shared map.</string>
+    <string name="about_privacy_title">Your location</string>
+    <string name="about_privacy">Your location is read only when you tap “Use my current location”. Only the place you submit with a record is saved. The app never tracks your movements.</string>
+    <string name="about_team_title">Made by group CS2703B2, ICT602</string>
+    <string name="about_team">Danish Irwan bin Mohd Azrul\nAdam Akmal bin Suhaimi\nAdam Fariz bin Muhamad Amin\nMeor Muhammad Syariff bin Meor Shaharol Nizam</string>
+    <string name="about_map_title">Map data</string>
+    <string name="about_map">© OpenStreetMap contributors\nopenstreetmap.org/copyright</string>
 </resources>

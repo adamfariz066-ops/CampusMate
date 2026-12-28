@@ -1,8 +1,11 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<resources>
     <style name="Base.Theme.CampusMate" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">#155E63</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#CDE8E9</item>
+        <item name="colorOnPrimaryContainer">#06363A</item>
+        <item name="colorSecondaryContainer">#CDE8E9</item>
+        <item name="colorOnSecondaryContainer">#06363A</item>
     </style>
 
     <style name="Theme.CampusMate" parent="Base.Theme.CampusMate" />

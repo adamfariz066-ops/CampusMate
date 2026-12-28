@@ -1,0 +1,33 @@
+# Local development server. The passwords only protect a database on your own computer.
+services:
+  api:
+    build: .
+    ports:
+      - "8088:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: campusmate
+      DB_USER: campusmate
+      DB_PASSWORD: campusmate-local
+      FIREBASE_PROJECT_ID: campusmate-66dad
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: campusmate
+      MYSQL_USER: campusmate
+      MYSQL_PASSWORD: campusmate-local
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+      - ./sql/sample_data.sql:/docker-entrypoint-initdb.d/2-sample_data.sql:ro
+    healthcheck:
+      # -h 127.0.0.1 so the temporary start-up server (socket only) does not count as ready
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -ucampusmate -pcampusmate-local --silent"]
+      interval: 3s
+      retries: 40
+volumes:
+  db:
