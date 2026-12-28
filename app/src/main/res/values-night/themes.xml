@@ -1,7 +1,10 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<resources>
     <style name="Base.Theme.CampusMate" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">#8FD1D6</item>
+        <item name="colorOnPrimary">#00363A</item>
+        <item name="colorPrimaryContainer">#1D4E52</item>
+        <item name="colorOnPrimaryContainer">#CDE8E9</item>
+        <item name="colorSecondaryContainer">#1D4E52</item>
+        <item name="colorOnSecondaryContainer">#CDE8E9</item>
     </style>
 </resources>

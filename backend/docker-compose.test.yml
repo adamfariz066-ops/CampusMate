@@ -1,0 +1,24 @@
+# Runs tests/api_test.php against a throwaway database. See README for the command.
+services:
+  api:
+    ports: !reset []
+    volumes:
+      - certs:/var/www/campusmate/cache
+  tests:
+    build: .
+    command: php /tests/api_test.php
+    environment:
+      DB_HOST: db
+      DB_NAME: campusmate
+      DB_USER: campusmate
+      DB_PASSWORD: campusmate-local
+    volumes:
+      - ./tests:/tests:ro
+      - certs:/certs
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+volumes:
+  certs:
