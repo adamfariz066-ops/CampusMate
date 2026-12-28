@@ -36,24 +36,62 @@ The API runs at `http://localhost:8088/`. The database is created with four fict
 3. Copy `config.example.php` to `config.php` and check the values.
 4. Create an empty folder called `cache` next to it.
 5. Make sure `extension=openssl` is enabled in `php.ini`.
-6. Set the app's address (next step) to `http://10.0.2.2/campusmate/public/`.
+6. XAMPP uses a different address from Docker, so change these in step 3:
+   - **USB cable:** set `campusmate.apiUrl=http://localhost:8088/campusmate/public/` and end the command with
+     `reverse tcp:8088 tcp:80`.
+   - **Wi-Fi:** `campusmate.apiUrl=http://192.168.1.20/campusmate/public/`, with your computer's own address.
+   - **Emulator:** `campusmate.apiUrl=http://10.0.2.2/campusmate/public/`.
 
-Opening `/records/list.php` in a browser should show `{"error":"Please sign in again."}`. That means the server works.
+To check the server, open <http://localhost:8088/records/list.php> (Docker) or
+<http://localhost/campusmate/public/records/list.php> (XAMPP) in a browser. It should show
+`{"error":"Please sign in again."}`.
 
 ## 3. Run the app
 
-Open the project in Android Studio and press Run. On the **emulator** it finds the Docker server without any setup.
+Start the server first (step 2), and run every command from the project folder.
 
-For a **real phone**, connect the phone and computer to the same Wi-Fi, find the computer's IPv4 address with `ipconfig`,
-add this line to `local.properties`, and build again:
+### On an Android phone with a USB cable (recommended)
 
-```properties
-campusmate.apiUrl=http://192.168.1.20:8088/
-```
+The phone needs Android 7 or newer, and internet access for sign-in and the map.
 
-Windows Firewall must allow the connection. Plain `http://` works only in debug builds; a release build needs an `https://` server.
+1. On the phone, open **Settings → About phone** and tap **Build number** 7 times. Then turn on **USB debugging** in
+   **Developer options**, plug the phone into the computer and tap **Allow**.
+2. Add this line to `local.properties`. Each computer has its own copy of this file, and it is not shared through Git.
 
-The map first opens at `CAMPUS_CENTRE` in `MapViews.kt`. Change it to your own campus.
+   ```properties
+   campusmate.apiUrl=http://localhost:8088/
+   ```
+
+3. Let the phone reach the server through the cable. Repeat this whenever the phone is unplugged or restarted.
+
+   ```powershell
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:8088 tcp:8088
+   ```
+
+   If it reports more than one device, close the emulator and try again.
+4. Choose the phone in Android Studio and press **Run**.
+
+### On an Android phone over Wi-Fi
+
+Use this to walk around without a cable. Connect the phone and computer to the same network. Campus Wi-Fi often blocks
+devices from reaching each other, so the phone's own hotspot is usually a better choice.
+
+1. Find the computer's IPv4 address with `ipconfig`.
+2. Put it in `local.properties`, for example `campusmate.apiUrl=http://192.168.1.20:8088/`.
+3. Allow the connection if Windows Firewall asks, then press **Run** once with the cable connected to install the app.
+
+The address is built into the app, so run it again if the computer's address changes.
+
+### On the emulator
+
+Remove the `campusmate.apiUrl` line from `local.properties` if you added one, then press **Run**. With the Docker server
+there is nothing else to set up. To set a fake GPS position, use the emulator's **⋮ → Location** menu.
+
+### If something goes wrong
+
+- **"Check your connection and try again"**: the server is not running, or the USB command in step 3 needs repeating.
+- Plain `http://` works only in debug builds. A release build needs an `https://` server.
+- The map first opens at `CAMPUS_CENTRE` in `MapViews.kt`. Change it to your own campus.
 
 ## 4. Make an administrator
 
