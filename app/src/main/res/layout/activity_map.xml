@@ -82,12 +82,28 @@
             android:layout_margin="16dp"
             android:visibility="gone" />
 
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/btnAdd"
+        <!-- On the right, so the buttons never cover the OpenStreetMap credit. -->
+        <LinearLayout
+            android:id="@+id/mapButtons"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
-            android:layout_margin="20dp"
-            android:text="@string/add_record" />
+            android:clipToPadding="false"
+            android:gravity="end"
+            android:orientation="vertical"
+            android:padding="20dp">
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/btnMyLocation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="@string/my_location" />
+
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/btnAdd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_record" />
+        </LinearLayout>
     </FrameLayout>
 </LinearLayout>

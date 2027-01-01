@@ -90,6 +90,8 @@ there is nothing else to set up. To set a fake GPS position, use the emulator's 
 ### If something goes wrong
 
 - **"Check your connection and try again"**: the server is not running, or the USB command in step 3 needs repeating.
+- **"The server has no internet connection"**: the computer running the server must be online too, because it checks each
+  sign-in with Google. Connect it to Wi-Fi or a hotspot, then tap **Retry**.
 - Plain `http://` works only in debug builds. A release build needs an `https://` server.
 - The map first opens at `CAMPUS_CENTRE` in `MapViews.kt`. Change it to your own campus.
 

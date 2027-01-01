@@ -12,8 +12,8 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
 
-/** Where the map opens before there is anything to show. Change this to your own campus. */
-val CAMPUS_CENTRE = GeoPoint(3.0698, 101.5037)
+/** Where the map opens before there is anything to show: UiTM Kampus Kuala Terengganu. Change this to your own campus. */
+val CAMPUS_CENTRE = GeoPoint(5.2625, 103.1655)
 
 /**
  * The same map as osmdroid's own MAPNIK source, but without FLAG_USER_AGENT_NORMALIZED. That flag replaces the name set in
@@ -36,7 +36,7 @@ fun MapView.setUp(lifecycle: Lifecycle) {
     minZoomLevel = 3.0
     isTilesScaledToDpi = true
     overlays.add(CopyrightOverlay(context)) // "© OpenStreetMap contributors"
-    controller.setZoom(16.5)
+    controller.setZoom(17.5)
     controller.setCenter(CAMPUS_CENTRE)
     lifecycle.addObserver(object : DefaultLifecycleObserver {
         override fun onResume(owner: LifecycleOwner) = this@setUp.onResume()

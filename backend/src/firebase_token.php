@@ -60,7 +60,8 @@ function firebase_certificates(): array
     $json = @file_get_contents(FIREBASE_CERTS_URL, false, $context);
     $certificates = $json === false ? null : json_decode($json, true);
     if (!is_array($certificates)) {
-        throw new RuntimeException('Could not download the Firebase certificates.');
+        error_log('Could not download the Firebase certificates: ' . (error_get_last()['message'] ?? 'unexpected reply'));
+        throw new ApiError(503, 'The server has no internet connection. Connect it and try again.');
     }
 
     $maxAge = preg_match('/max-age=(\d+)/', implode("\n", $http_response_header ?? []), $m) ? (int) $m[1] : 0;

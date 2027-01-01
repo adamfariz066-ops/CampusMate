@@ -53,6 +53,9 @@
     <string name="load_failed">Could not load</string>
     <string name="delete_failed">Could not delete</string>
     <string name="cancel">Cancel</string>
+    <string name="my_location">My location</string>
+    <string name="map_location_denied">Location permission is off. Allow it to see where you are.</string>
+    <string name="map_location_unavailable">Could not get your location. Turn on GPS and try again.</string>
     <string name="nothing_found">No records match these filters.</string>
     <string name="my_records_empty">Records you add will appear here.</string>
     <string name="reports">Reports</string>
@@ -105,7 +108,7 @@
     <string name="version">Version %1$s</string>
     <string name="about_purpose">CampusMate helps university students find study spaces and campus facilities, and report problems around campus, on one shared map.</string>
     <string name="about_privacy_title">Your location</string>
-    <string name="about_privacy">Your location is read only when you tap “Use my current location”. Only the place you submit with a record is saved. The app never tracks your movements.</string>
+    <string name="about_privacy">Your location is read only when you tap “My location” or “Use my current location”. Only the place you submit with a record is saved. The app never tracks your movements.</string>
     <string name="about_team_title">Made by group CS2703B2, ICT602</string>
     <string name="about_team">Danish Irwan bin Mohd Azrul\nAdam Akmal bin Suhaimi\nAdam Fariz bin Muhamad Amin\nMeor Muhammad Syariff bin Meor Shaharol Nizam</string>
     <string name="about_map_title">Map data</string>
