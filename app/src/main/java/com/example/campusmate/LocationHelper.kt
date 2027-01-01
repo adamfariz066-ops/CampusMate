@@ -1,10 +1,13 @@
 package com.example.campusmate
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.pm.PackageManager
 import android.location.Address
 import android.location.Geocoder
 import android.os.Build
+import androidx.core.content.ContextCompat
 import com.google.android.gms.common.api.ApiException as PlayServicesException
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.LocationServices
@@ -20,6 +23,13 @@ import java.util.Locale
 import kotlin.coroutines.resume
 
 object LocationHelper {
+
+    val PERMISSIONS = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+
+    /** Approximate location is enough to continue, so either permission counts. */
+    fun isAllowed(context: Context): Boolean = PERMISSIONS.any {
+        ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
+    }
 
     /** Reads the location once. Call it only after the user granted permission. Returns null when unavailable. */
     @SuppressLint("MissingPermission")
